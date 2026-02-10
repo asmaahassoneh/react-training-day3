@@ -1,0 +1,72 @@
+import { useState } from "react";
+import TodoItem from "./TodoItem";
+import Button from "./Button";
+
+function TodoList({ filter, setFilter }) {
+  const [todos, setTodos] = useState([]);
+  const [input, setInput] = useState("");
+
+  function addTodo() {
+    if (!input) return;
+    setTodos([...todos, { id: Date.now(), text: input, completed: false }]);
+    setInput("");
+  }
+
+  function deleteTodo(id) {
+    setTodos(todos.filter((todo) => todo.id !== id));
+  }
+
+  function toggleTodo(id) {
+    setTodos(
+      todos.map((todo) =>
+        todo.id === id ? { ...todo, completed: !todo.completed } : todo,
+      ),
+    );
+  }
+
+  const filteredTodos = todos.filter((todo) => {
+    if (filter === "active") return !todo.completed;
+    if (filter === "completed") return todo.completed;
+    return true;
+  });
+
+  return (
+    <div className="todo-container">
+      <h2>Day 3 React Training</h2>
+
+      <div>
+        <input
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder="New task..."
+        />
+        <Button onClick={addTodo}>Add</Button>
+      </div>
+
+      <div className="filter-buttons">
+        <Button variant="secondary" onClick={() => setFilter("all")}>
+          All
+        </Button>
+        <Button variant="secondary" onClick={() => setFilter("active")}>
+          Active
+        </Button>
+        <Button variant="secondary" onClick={() => setFilter("completed")}>
+          Completed
+        </Button>
+      </div>
+
+      <ul>
+        {filteredTodos.map((todo) => (
+          <TodoItem
+            key={todo.id}
+            todo={todo}
+            onDelete={deleteTodo}
+            onToggle={toggleTodo}
+          />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default TodoList;
