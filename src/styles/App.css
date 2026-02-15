@@ -37,7 +37,6 @@ h2 {
   margin-bottom: 20px;
 }
 
-
 .card {
   background-color: var(--card-dark);
   padding: 2rem;
@@ -163,14 +162,12 @@ li button {
 .primary {
   background: #f163c4;
   color: white;
-  
 }
 
 .secondary {
   background: #dabbe3;
   color: black;
 }
-
 
 .completed {
   text-decoration: line-through;
@@ -179,8 +176,8 @@ li button {
 
 .filter-buttons {
   display: flex;
-  justify-content: center; 
-  gap: 12px;               
+  justify-content: center;
+  gap: 12px;
   margin-top: 10px;
   margin-bottom: 20px;
 }

@@ -7,8 +7,12 @@ function TodoList({ filter, setFilter }) {
   const [input, setInput] = useState("");
 
   function addTodo() {
-    if (!input) return;
-    setTodos([...todos, { id: Date.now(), text: input, completed: false }]);
+    if (!input.trim()) return;
+
+    setTodos((prev) => [
+      ...prev,
+      { id: Date.now(), text: input.trim(), completed: false },
+    ]);
     setInput("");
   }
 
@@ -56,14 +60,22 @@ function TodoList({ filter, setFilter }) {
       </div>
 
       <ul>
-        {filteredTodos.map((todo) => (
-          <TodoItem
-            key={todo.id}
-            todo={todo}
-            onDelete={deleteTodo}
-            onToggle={toggleTodo}
-          />
-        ))}
+        {filteredTodos.length === 0 ? (
+          <li style={{ textAlign: "center", color: "#888" }}>
+            {filter === "all" && "No tasks yet"}
+            {filter === "active" && "No active tasks"}
+            {filter === "completed" && "No completed tasks"}
+          </li>
+        ) : (
+          filteredTodos.map((todo) => (
+            <TodoItem
+              key={todo.id}
+              todo={todo}
+              onDelete={deleteTodo}
+              onToggle={toggleTodo}
+            />
+          ))
+        )}
       </ul>
     </div>
   );
