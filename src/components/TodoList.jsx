@@ -17,7 +17,7 @@ function TodoList({ filter, setFilter }) {
   }
 
   function deleteTodo(id) {
-    setTodos(todos.filter((todo) => todo.id !== id));
+    setTodos((prevTodos) => prevTodos.filter((todo) => todo.id !== id));
   }
 
   function toggleTodo(id) {
